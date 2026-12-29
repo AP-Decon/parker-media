@@ -113,6 +113,7 @@ section h2 { font-size: clamp(38px, 5.5vw, 56px); margin: 0 0 14px; }
 .contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .contact a.card { display: block; background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 24px; text-decoration: none; color: var(--text); }
 .contact a.card:hover { border-color: var(--cyan); }
+.contact.contact-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
 .contact .label { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); margin: 0 0 6px; }
 .contact .value { font-size: 19px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
 
@@ -138,7 +139,7 @@ footer a { color: var(--muted); }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   section { padding: 60px 0; }
-  .examples, .prices, .contact { grid-template-columns: 1fr; }
+  .examples, .prices, .contact, .contact.contact-2 { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .hero .wrap { padding-top: 48px; padding-bottom: 48px; }
   .hero-panel { padding: 26px 22px; }
