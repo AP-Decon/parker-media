@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check in · Parker Media</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.checkin { max-width: 560px; padding-top: 28px; padding-bottom: 56px; }
+.checkin h1 { font-size: 52px; margin: 0 0 8px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+.field label, .field legend { font-weight: 700; font-size: 15px; }
+.field .hint { font-size: 14px; color: var(--muted); margin: 0; }
+.field input[type=text], .field input[type=tel] { font: inherit; color: var(--text); background: var(--panel); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 48px; }
+.field input:focus { outline: 2px solid var(--cyan); outline-offset: 1px; border-color: var(--cyan); }
+fieldset.field { border: 0; padding: 0; margin: 18px 0 0; }
+.choice { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 52px; cursor: pointer; }
+.choice + .choice { margin-top: 8px; }
+.choice input { width: 22px; height: 22px; accent-color: var(--cyan); flex: none; }
+.choice .amt { margin-left: auto; font-weight: 800; font-size: 18px; }
+.choice small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+.choice:has(input:checked) { border-color: var(--cyan); }
+.tick { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; font-size: 15px; }
+.tick input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--cyan); flex: none; }
+.submit { margin-top: 24px; width: 100%; min-height: 54px; font: inherit; font-weight: 800; font-size: 18px; color: var(--cyan-ink); background: var(--cyan); border: 0; border-radius: 999px; cursor: pointer; }
+.submit:disabled { opacity: .6; cursor: wait; }
+.error { color: #ff8a94; font-weight: 600; margin-top: 14px; }
+.done { background: var(--panel); border: 1.5px solid var(--cyan); border-radius: var(--radius); padding: 24px; margin-top: 24px; }
+.done .big { font-family: Anton, Impact, sans-serif; font-size: 64px; line-height: 1; color: var(--cyan); margin: 6px 0; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Parker Media home">
+      <svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><g stroke-width="3" stroke-linecap="round"><line x1="3" y1="3" x2="3" y2="23" stroke="#ff3b4a"/><line x1="11" y1="3" x2="11" y2="23" stroke="#ff3b4a"/><line x1="19" y1="3" x2="19" y2="23" stroke="#34d3ff"/><line x1="27" y1="3" x2="27" y2="23" stroke="#34d3ff"/></g></svg>
+      <span>PARKER MEDIA</span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap checkin">
+  <p class="eyebrow">Green screen photo shoot</p>
+  <h1 class="display">Check in</h1>
+  <p class="muted">Fill this in while you wait. You'll pay at the booth when it's your turn.</p>
+
+  <p class="error" id="closed" hidden>Check-in isn't open yet. Please give your details at the booth.</p>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="name">Name of the person in the photo</label>
+      <input type="text" id="name" autocomplete="name" maxlength="60" required>
+    </div>
+
+    <div class="tick">
+      <input type="checkbox" id="under18">
+      <label for="under18">This person is under 18</label>
+    </div>
+
+    <div class="field" id="parentField" hidden>
+      <label for="parent">Parent or guardian's name</label>
+      <p class="hint">A parent or guardian must agree to the terms for anyone under 18.</p>
+      <input type="text" id="parent" autocomplete="name" maxlength="60">
+    </div>
+
+    <div class="field">
+      <label for="mobile">Mobile number for WhatsApp</label>
+      <p class="hint" id="mobileHint">We send your download link here.</p>
+      <input type="tel" id="mobile" autocomplete="tel" inputmode="tel" maxlength="20" required>
+    </div>
+
+    <fieldset class="field">
+      <legend>Package</legend>
+      <label class="choice"><input type="radio" name="package" value="Print Pack"> <span>Print Pack<small>All your digital images + 2 printed photos</small></span><span class="amt">£10</span></label>
+      <label class="choice"><input type="radio" name="package" value="Digital"> <span>Digital<small>All your digital images, sent by WhatsApp</small></span><span class="amt">£8</span></label>
+      <label class="choice"><input type="radio" name="package" value="BYOD"> <span>Bring your own device<small>Your phone or camera, timed slot</small></span><span class="amt">£5</span></label>
+    </fieldset>
+
+    <div class="tick">
+      <input type="checkbox" id="share">
+      <label for="share">You may post one of my photos on the Parker Media website or Instagram (optional)</label>
+    </div>
+    <div class="tick">
+      <input type="checkbox" id="tcs" required>
+      <label for="tcs">I agree to the <a href="terms.html" target="_blank">terms and conditions</a>, including that photos are deleted after 30 days. See the <a href="privacy.html" target="_blank">privacy notice</a>.</label>
+    </div>
+
+    <p class="error" id="error" role="alert" hidden></p>
+    <button class="submit" id="submit" type="submit">Check in</button>
+  </form>
+
+  <div class="done" id="done" hidden role="status">
+    <p class="eyebrow">You're checked in</p>
+    <p class="big" id="pos"></p>
+    <p id="summary"></p>
+    <p class="muted">Show this screen at the booth. When it's your turn, pay by card, phone or cash, then step into the picture.</p>
+  </div>
+</main>
+
+<script>
+// Paste the Apps Script web app URL (ending in /exec) here.
+const ENDPOINT = "";
+
+const $ = (id) => document.getElementById(id);
+if (!ENDPOINT) { $("closed").hidden = false; $("form").hidden = true; }
+
+$("under18").addEventListener("change", () => {
+  const kid = $("under18").checked;
+  $("parentField").hidden = !kid;
+  $("mobileHint").textContent = kid ? "Use the parent or guardian's number. We send the download link here."
+                                    : "We send your download link here.";
+});
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const pkg = document.querySelector('input[name="package"]:checked');
+  const data = {
+    name: $("name").value.trim(),
+    mobile: $("mobile").value.trim(),
+    package: pkg ? pkg.value : "",
+    under18: $("under18").checked,
+    parent: $("parent").value.trim(),
+    share_ok: $("share").checked,
+    tcs: $("tcs").checked,
+  };
+  const digits = data.mobile.replace(/\D/g, "");
+  let problem = "";
+  if (!data.name) problem = "Please enter the name of the person in the photo.";
+  else if (data.under18 && !data.parent) problem = "Please enter the parent or guardian's name.";
+  else if (digits.length < 10) problem = "Please check the mobile number.";
+  else if (!data.package) problem = "Please choose a package.";
+  else if (!data.tcs) problem = "Please tick to agree to the terms and conditions.";
+  $("error").hidden = !problem; $("error").textContent = problem;
+  if (problem) return;
+
+  $("submit").disabled = true; $("submit").textContent = "Checking in…";
+  try {
+    const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data) });
+    const r = await res.json();
+    if (!r.ok) throw new Error(r.error || "error");
+    $("form").hidden = true;
+    $("pos").textContent = "#" + r.position;
+    $("summary").textContent = data.name + " · " + data.package;
+    $("done").hidden = false;
+    window.scrollTo(0, 0);
+  } catch (err) {
+    $("error").hidden = false;
+    $("error").textContent = "Sorry, that didn't go through. Check your signal and try again, or give your details at the booth.";
+    $("submit").disabled = false; $("submit").textContent = "Check in";
+  }
+});
+</script>
+</body>
+</html>
